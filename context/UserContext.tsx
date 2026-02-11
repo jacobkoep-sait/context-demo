@@ -1,4 +1,4 @@
-import React, { createContext, useMemo, useState } from "react";
+import React, { createContext, useState } from "react";
 import type { User } from "../data/users";
 
 export type UserContextValue = {
@@ -11,7 +11,5 @@ export const UserContext = createContext<UserContextValue | null>(null);
 export function UserProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
 
-  const value = useMemo<UserContextValue>(() => ({ user, setUser }), [user]);
-
-  return <UserContext value={value}>{children}</UserContext>;
+  return <UserContext value={{ user, setUser }}>{children}</UserContext>;
 }
